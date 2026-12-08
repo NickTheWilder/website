@@ -1,0 +1,26 @@
+@font-face {
+    font-family: "My Hand";
+    src: url("/fonts/MyHand-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+[data-site-theme="paper"] {
+    display: contents;
+}
+
+body:has([data-site-theme="paper"]) {
+    color-scheme: light;
+    --page-background: #fffcf2;
+    --text-color: #28241e;
+    --primary-blue: #254a63;
+    --text-secondary: #6d5d49;
+    --table-background: #f7f0e2;
+    --code-inline-background: #f2e8d5;
+    --rule-color: #d4c5a9;
+    --active-filter-text: #fff;
+    --paper-accent: #8a6200;
+    --expert-accent: #843a68;
+    font-family: "My Hand", Georgia, serif;
+}

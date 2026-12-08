@@ -77,14 +77,12 @@
 }
 
 .agentA,
-.agentEntsClickHere,
-.expertUnderline {
+.agentEntsClickHere {
     position: relative;
 }
 
 .agentA::after,
-.agentEntsClickHere::after,
-.expertUnderline::after {
+.agentEntsClickHere::after {
     content: "";
     position: absolute;
     left: 0;
@@ -94,15 +92,72 @@
     background-color: #ff9f1c;
 }
 
-.expertUnderline::after {
-    background-color: #ff79c6;
+.themePicker {
+    position: relative;
+    line-height: normal;
 }
 
-.expertUnderline:first-child::after {
-    width: calc(102% - 1px);
+.themeLabel,
+.paper,
+.expert {
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
 }
 
-.expertUnderline:last-child::after {
-    left: -4px;
-    width: calc(102% + 4px);
+.themeLabel {
+    text-decoration-color: var(--primary-blue);
+}
+
+.paper {
+    text-decoration-color: var(--paper-accent, #f3ee77);
+}
+
+.expert {
+    text-decoration-color: var(--expert-accent, #ff79c6);
+}
+
+.themeOptions {
+    position: absolute;
+    bottom: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 1;
+    min-width: max-content;
+    padding: 0;
+    background: var(--page-background);
+    list-style: none;
+}
+
+.themeOptions a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    margin-right: 0;
+    padding: 0.4rem 0;
+}
+
+.themeCaret {
+    color: currentColor;
+}
+
+.themeOptions a:hover span:not(.themeCaret) {
+    text-decoration-thickness: 3px;
+}
+
+.themePicker summary:focus-visible,
+.themeOptions a:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.headerThemePicker {
+    margin-left: auto;
+    margin-right: 1rem;
+}
+
+.headerThemePicker .themeOptions {
+    top: calc(100% + 0.5rem);
+    bottom: auto;
+    left: auto;
+    right: 0;
 }

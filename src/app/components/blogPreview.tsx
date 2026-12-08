@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteLink from "@/components/siteLink";
 import type { JSX } from "react";
 import styles from "./blogPreview.module.css";
 
@@ -14,9 +14,9 @@ export function BlogPreview(props: BlogProps): JSX.Element {
         <div className={styles.postContainer}>
             <h2 className={styles.title}>{props.title}</h2>
             {props.description && <p className={styles.description}>{props.description}</p>}
-            <Link className={styles.link} href={props.route}>
+            <SiteLink className={styles.link} href={props.route}>
                 Read more -&gt;
-            </Link>
+            </SiteLink>
         </div>
     );
 }

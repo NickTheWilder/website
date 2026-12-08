@@ -1,8 +1,9 @@
 import type { JSX } from "react";
-import Link from "next/link";
+import SiteLink from "@/components/siteLink";
 import linkStyles from "@/components/links.module.css";
 import styles from "./page.module.css";
 import Links from "@/components/links";
+import ThemePicker from "@/components/themePicker";
 
 export default function Home(): JSX.Element {
     return (
@@ -23,12 +24,10 @@ export default function Home(): JSX.Element {
                 </footer>
             </div>
             <nav className={styles.bottomLinks} aria-label="Alternative views">
-                <a className={`${styles.bottomLink} ${linkStyles.link}`} href="/expert">
-                    <span className={styles.expertUnderline}>Ex</span>p<span className={styles.expertUnderline}>ert mode</span>
-                </a>
-                <Link className={`${styles.bottomLink} ${linkStyles.link}`} href="/blog/clankas">
+                <ThemePicker />
+                <SiteLink className={`${styles.bottomLink} ${linkStyles.link}`} href="/blog/clankas">
                     <span className={styles.agentA}>A</span>g<span className={styles.agentEntsClickHere}>ents click here</span>
-                </Link>
+                </SiteLink>
             </nav>
         </div>
     );

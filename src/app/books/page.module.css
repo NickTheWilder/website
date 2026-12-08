@@ -40,7 +40,7 @@
     background-color: transparent;
     border: 1px solid var(--primary-blue);
     border-radius: 6px;
-    color: #fff;
+    color: var(--text-color);
     cursor: pointer;
     font-size: 0.9rem;
     padding: 4px 12px;
@@ -55,6 +55,7 @@
 
 .filterButton.activeFilter {
     background-color: var(--primary-blue);
+    color: var(--active-filter-text, var(--text-color));
 }
 
 .yearSection {
