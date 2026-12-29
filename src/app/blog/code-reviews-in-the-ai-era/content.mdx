@@ -22,29 +22,47 @@ I won't go into too much about code reviews as there are plenty of talks about t
 
 ## The AI Review
 
-Here's a skill that I have to perform code reviews in the AI era. While the AI is doing its own review, I'm looking over the code myself.
+Here's the `$lead-review` skill that I use to perform code reviews in the AI era. While the AI is doing its own review, I'm looking over the code myself.
 
-```
-Let's perform a review over [PR here] - [Ticket here]. Understand the purpose of the ticket, the acceptance criteria, and what's out of scope of these changes. 
+```markdown
+---
+name: lead-review
+description: Lead a pull request review against its ticket using independent correctness, security, tests, consistency, and simplicity passes. Use for a comprehensive PR review or when invoked as $lead-review; not for implementing fixes or posting review comments.
+---
 
-Let's do multiple passes here:
-1. Correctness: Do these changes fully complete the ticket? Could other workflows be broken because of these changes?
-2. Security: What does this code not consider from a security perspective? Does it have proper authorization?
-3. Tests: Is this code sufficiently covered by tests? Do the tests make sense here, or are they nonsense (e.g., testing labels on a screen or mocking input and output without covering the code)?
-4. Consistency: Does this follow best practices? Is the code drifting toward a new style of implementation that is less performant? 
-5. Simplicity: Is there an easier way to do this? Is this duplicating code that can be simplified and shared among multiple places? (You can use the ponytail-review skill here.)
-   
-Each of these should be a separate pass assigned to a sub-agent that is given context about what it should look out for. Compile all of the responses into one report following the structure below.
+# Lead Review
 
-## [Severity of the issue] - [Short summary of the finding]
-[2-3 sentences detailing what's wrong]
-[Reproduction steps if it is a regression, or other evidence] 
-[Direct link to the code in GitHub]
+Review the requested PR or diff against the ticket. Understand the purpose, acceptance criteria, and what's out of scope before reviewing. Inspect the actual changes, relevant surrounding code, and existing patterns. If the ticket is unavailable, identify what cannot be verified rather than inventing requirements.
 
---
+## Review passes
 
-[Approve PR / Approve with nits or follow-ups / Deny PR]
-[Reasoning for the above suggestion]
+Assign each pass to a separate sub-agent when the harness supports and permits delegation. Give every reviewer the same PR, ticket, base/head revisions, and scope, but a distinct responsibility. Run the passes independently and in parallel where possible. If sub-agents are unavailable, perform separate passes yourself.
+
+1. **Correctness:** Do these changes fully complete the ticket? Trace affected workflows, edge cases, regressions, and failure paths.
+2. **Security:** Are authentication, authorization, data isolation, validation, and handling of sensitive data appropriate for the changed behavior?
+3. **Tests:** Do tests exercise the relevant behavior and meaningful failure paths? Look for missing coverage, weak assertions, or mocks that bypass the behavior being tested. Run relevant checks when practical and distinguish observed results from unverified coverage.
+4. **Consistency:** Does the implementation follow established repository patterns? Flag deviations that introduce a concrete maintainability, reliability, or performance problem.
+5. **Simplicity:** Is there an easier way to accomplish the same behavior? Identify unnecessary abstractions, duplication, dependencies, or speculative flexibility. Use the ponytail-review skill if available.
+
+## Consolidate
+
+Act as the lead reviewer. Independently inspect and validate each candidate finding against the diff and surrounding code. Reproduce where practical. Challenge uncertain claims, check whether the issue was introduced or worsened by this change, deduplicate overlapping findings, and discard unsupported or purely subjective suggestions. Leave formatting and mechanical nits to linters and formatters.
+
+Do not edit code, tests, tickets, or PRs, merge the PR, or post findings externally unless separately asked. Return a report for the human reviewer to verify and form their own review comments.
+
+## Report
+
+List actionable findings in severity order. For each finding use:
+
+### [Severity of the issue] - [Short summary of the finding]
+[2-3 sentences explaining what is wrong, why it matters, and the smallest relevant correction]
+[Reproduction steps for a regression, or other concrete evidence]
+[Direct GitHub link to the affected lines, or file and line numbers if unavailable]
+
+End with:
+
+- **Recommendation:** Approve PR / Approve with follow-ups / Deny PR
+- **Reasoning:** Explain which validated issues are blocking and which are optional follow-ups. State relevant checks run and limitations.
 ```
 
 ## After both reviews
