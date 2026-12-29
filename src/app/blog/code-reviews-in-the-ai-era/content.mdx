@@ -1,0 +1,44 @@
+# Code Reviews in the AI era
+
+The AI era is here. Here's how I structure my reviews now while also leveraging agents. Agents are powerful, but it's important to also stay in the know of what's going on yourself without agents so you have context for what's going on. Agents have largely removed the need for annoying nits, so a review takes more time to do on your own because reviews are slowly becoming what reviews should have always been: ditching the nits (linters and formatters should catch these, not a human) and focusing on the actual implementation details of the code.
+
+## The Human Review
+
+While an agent is running a review over the code, I start by deploying the application locally and going through the ticket, testing the changes as if I am QA. Agents are really good at small slices, but they do not get the full picture of the ticket changes. A manual smoke test is how I keep in line with the changes requested and also check for edge cases that might not be as obvious in the code. After I approve the changes from testing the application, I'll do my own pass of the code, looking for the same things the agent is instructed to look for in the prompt below.
+
+I won't go into too much about code reviews as there are plenty of talks about them on YouTube, but the one that has been the most helpful for me in recent years is this talk by Adrienne Braganza Tacke:
+
+[Looks GREAT To Me: Getting Past Bare Minimum Code Reviews](https://www.youtube.com/watch?v=zxHRYRxBNVE)
+
+## The AI Review
+
+Here's a skill that I have to perform code reviews in the AI era. While the AI is doing its own review, I'm looking over the code myself.
+
+```
+Let's perform a review over [PR here] - [Ticket here]. Understand the purpose of the ticket, the acceptance criteria, and what's out of scope of these changes. 
+
+Let's do multiple passes here:
+1. Correctness: Do these changes fully complete the ticket? Could other workflows be broken because of these changes?
+2. Security: What does this code not consider from a security perspective? Does it have proper authorization?
+3. Tests: Is this code sufficiently covered by tests? Do the tests make sense here, or are they nonsense (e.g., testing labels on a screen or mocking input and output without covering the code)?
+4. Consistency: Does this follow best practices? Is the code drifting toward a new style of implementation that is less performant? 
+5. Simplicity: Is there an easier way to do this? Is this duplicating code that can be simplified and shared among multiple places? (You can use the ponytail-review skill here.)
+   
+Each of these should be a separate pass assigned to a sub-agent that is given context about what it should look out for. Compile all of the responses into one report following the structure below.
+
+## [Severity of the issue] - [Short summary of the finding]
+[2-3 sentences detailing what's wrong]
+[Reproduction steps if it is a regression, or other evidence] 
+[Direct link to the code in GitHub]
+
+--
+
+[Approve PR / Approve with nits or follow-ups / Deny PR]
+[Reasoning for the above suggestion]
+```
+
+## After both reviews
+
+I'll first take the report from the agent and do a deep dive into each of the points, understanding what the agent has given me and often going back and forth to further understand its findings. I'll often challenge the agent if the point is not clear or is missing something, giving examples based on my knowledge of the codebase that it might have missed. I'll also take a look at the code myself, with the deployed application side by side, and see if I can reproduce its finding. I'll go back to doing another manual QA review over everything, but this time testing what the clanker has found.
+
+The point of the reviews with an agent is to get a second set of "eyes" (or GPUs, in this case) on the review. An agent should help investigate and identify the harder stuff, not eliminate the human reviewer's judgment. Catch the stuff that you missed, then validate it and form the review comments yourself.

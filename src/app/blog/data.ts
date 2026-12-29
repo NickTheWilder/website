@@ -3,6 +3,13 @@ import { Tags } from "./types";
 
 export const blogPosts: BlogPost[] = [
     {
+        title: "Code Reviews in the AI era",
+        description: "How I combine human judgment, manual testing, and AI agents to review code.",
+        date: "12/28/2026",
+        route: "/blog/code-reviews-in-the-ai-era",
+        tags: [Tags.PROGRAMMING, Tags.TECHNOLOGY],
+    },
+    {
         title: "Codex Rejection Workflow",
         description: "Three skills to capture agent mistakes and turn useful feedback into improvements to the harness.",
         date: "11/03/2026",
